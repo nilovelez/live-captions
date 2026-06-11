@@ -89,14 +89,24 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public bool IsListening
     {
         get => _isListening;
-        set => SetProperty(ref _isListening, value);
+        set
+        {
+            if (SetProperty(ref _isListening, value))
+                OnPropertyChanged(nameof(ShowRecordingIndicator));
+        }
     }
 
     public bool IsFullScreen
     {
         get => _isFullScreen;
-        set => SetProperty(ref _isFullScreen, value);
+        set
+        {
+            if (SetProperty(ref _isFullScreen, value))
+                OnPropertyChanged(nameof(ShowRecordingIndicator));
+        }
     }
+
+    public bool ShowRecordingIndicator => IsFullScreen && IsListening;
 
     public double SubtitleFontSize
     {
@@ -127,6 +137,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             {
                 AppLogger.Error("Failed to save language preference.", ex);
             }
+
+            if (IsListening)
+                RestartRecognition("Failed to switch language. Check Windows speech language pack.");
         }
     }
 
@@ -194,12 +207,19 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     {
         RefreshAudioInputDescription();
 
-        if (!IsListening || InputLanguage is null)
+        if (IsListening)
+            RestartRecognition("Failed to restart after audio device change.");
+    }
+
+    private void RestartRecognition(string failureMessage)
+    {
+        if (InputLanguage is null)
             return;
 
+        InterimText = string.Empty;
         _speechService.Start(InputLanguage.CultureName);
         IsListening = _speechService.IsListening;
-        StatusMessage = IsListening ? "Listening…" : "Failed to restart after audio device change.";
+        StatusMessage = IsListening ? "Listening…" : failureMessage;
     }
 
     private void OnSpeechHypothesized(object? sender, string text) =>

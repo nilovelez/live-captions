@@ -6,7 +6,8 @@
 
         xmlns:conv="clr-namespace:LiveCaptions.Converters"
 
-        Title="Live Captions"
+        Title="Cockatiel"
+        Icon="/Assets/app.ico"
 
         Height="720"
 
@@ -26,6 +27,7 @@
 
     <Window.Resources>
 
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
         <conv:BoolToVisibilityConverter x:Key="BoolToVisInvert" Invert="True" />
 
 
@@ -165,7 +167,10 @@
                                FontSize="12"
                                Foreground="#6a9fb5"
                                HorizontalAlignment="Right"
-                               TextAlignment="Right" />
+                               TextAlignment="Right"
+                               Cursor="Hand"
+                               ToolTip="Open Windows Sound settings"
+                               MouseLeftButtonDown="AudioInputDescription_Click" />
                     <TextBlock Text="{Binding StatusMessage}"
                                Style="{StaticResource ControlTextStyle}"
                                Margin="0,4,0,0"
@@ -176,6 +181,17 @@
                 </StackPanel>
             </Grid>
         </Border>
+
+        <!-- Full-screen recording indicator -->
+        <Ellipse Grid.Row="0"
+                 Width="12"
+                 Height="12"
+                 Fill="#e53935"
+                 HorizontalAlignment="Right"
+                 VerticalAlignment="Top"
+                 Margin="20"
+                 IsHitTestVisible="False"
+                 Visibility="{Binding ShowRecordingIndicator, Converter={StaticResource BoolToVis}}" />
 
     </Grid>
 

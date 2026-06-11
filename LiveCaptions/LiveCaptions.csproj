@@ -7,8 +7,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <RootNamespace>LiveCaptions</RootNamespace>
-    <AssemblyName>LiveCaptions</AssemblyName>
-    <ApplicationIcon />
+    <AssemblyName>Cockatiel</AssemblyName>
+    <ApplicationTitle>Cockatiel</ApplicationTitle>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <StartupObject>LiveCaptions.App</StartupObject>
   </PropertyGroup>
 
@@ -16,6 +17,10 @@
     <!-- Native Windows desktop speech recognition (System.Speech.Recognition) -->
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="System.Speech" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
   </ItemGroup>
 
   <ItemGroup>

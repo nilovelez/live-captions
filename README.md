@@ -1,4 +1,4 @@
-# Live Captions
+# Cockatiel
 
 Minimal WPF desktop app for **live subtitles** using the native Windows speech recognition engine (`System.Speech.Recognition`).
 
@@ -48,7 +48,7 @@ dotnet build LiveCaptions.sln
 Debug output:
 
 ```
-LiveCaptions/bin/Debug/net10.0-windows/LiveCaptions.exe
+LiveCaptions/bin/Debug/net10.0-windows/Cockatiel.exe
 ```
 
 Release build:
@@ -60,16 +60,51 @@ dotnet build LiveCaptions.sln -c Release
 Release output:
 
 ```
-LiveCaptions/bin/Release/net10.0-windows/LiveCaptions.exe
+LiveCaptions/bin/Release/net10.0-windows/Cockatiel.exe
 ```
 
-Optional self-contained publish (single folder, no separate runtime install on target PC):
+## Distribution
+
+Recommended publish for end users: **single-file, self-contained** build. The target PC does **not** need the .NET runtime installed.
+
+From the repository root:
 
 ```bash
-dotnet publish LiveCaptions/LiveCaptions.csproj -c Release -r win-x64 --self-contained
+dotnet publish LiveCaptions/LiveCaptions.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-Published files are under `LiveCaptions/bin/Release/net10.0-windows/win-x64/publish/`.
+Output folder:
+
+```
+LiveCaptions/bin/Release/net10.0-windows/win-x64/publish/
+```
+
+Contents:
+
+| File | Purpose |
+|------|---------|
+| `Cockatiel.exe` | Main executable (bundles the .NET runtime) |
+| `appsettings.json.dist` | Config template; copy to `appsettings.json` to customize |
+
+To ship the app, zip the entire `publish/` folder (or at least `Cockatiel.exe` plus `appsettings.json.dist`) and distribute the archive.
+
+### First run on another PC
+
+1. Unzip the `publish/` folder anywhere.
+2. Optional: `copy appsettings.json.dist appsettings.json` to create local settings.
+3. Run `Cockatiel.exe`.
+
+### Target machine requirements
+
+- Windows 10/11 (x64)
+- Microphone
+- Windows speech language pack for the selected recognition language
+
+### Notes
+
+- The single-file executable is larger than a framework-dependent build because it includes the .NET runtime.
+- First launch may be slightly slower while the runtime extracts; later launches are faster.
+- User settings are written to `appsettings.json` next to the executable when the language is changed.
 
 ## Run
 
@@ -81,7 +116,7 @@ dotnet run
 Or run the executable directly after building:
 
 ```bash
-./LiveCaptions/bin/Debug/net10.0-windows/LiveCaptions.exe
+./LiveCaptions/bin/Debug/net10.0-windows/Cockatiel.exe
 ```
 
 On first run, copy the config template if you do not have a local settings file:

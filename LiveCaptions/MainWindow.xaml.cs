@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using LiveCaptions.Helpers;
 using LiveCaptions.ViewModels;
 
 namespace LiveCaptions;
@@ -13,6 +14,7 @@ public partial class MainWindow : Window
     private WindowState _previousWindowState;
     private ResizeMode _previousResizeMode;
     private bool _previousTopmost;
+    private Cursor _previousCursor = Cursors.Arrow;
 
     public MainWindow()
     {
@@ -48,14 +50,27 @@ public partial class MainWindow : Window
             ResizeMode = ResizeMode.NoResize;
             WindowState = WindowState.Maximized;
             Topmost = true;
+
+            _previousCursor = Cursor;
+            Cursor = Cursors.None;
+            ForceCursor = true;
         }
         else
         {
+            ForceCursor = false;
+            Cursor = _previousCursor;
+
             Topmost = _previousTopmost;
             WindowStyle = _previousWindowStyle;
             ResizeMode = _previousResizeMode;
             WindowState = _previousWindowState;
         }
+    }
+
+    private void AudioInputDescription_Click(object sender, MouseButtonEventArgs e)
+    {
+        WindowsSettingsHelper.OpenSoundSettings();
+        e.Handled = true;
     }
 
     // Double-click subtitle area to toggle full-screen (common live-caption UX).
